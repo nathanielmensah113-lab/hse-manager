@@ -1,0 +1,16 @@
+SETTING UP THE DOWNLOAD FORM (saves each downloader's details to a Google Sheet)
+
+1. Go to sheets.google.com and create a blank spreadsheet. Name it "HSE Manager downloads".
+2. Click Extensions, then Apps Script. A code editor opens.
+3. Delete everything in the editor and paste the code from the file google-apps-script.js (in this folder).
+4. Click the Save icon.
+5. Click Deploy (top right), then New deployment.
+6. Click the gear icon next to "Select type" and choose Web app.
+7. Set: Execute as = Me.  Who has access = Anyone.
+8. Click Deploy. Google asks you to authorise: click Authorise access, choose your account,
+   click Advanced, then "Go to ... (unsafe)", then Allow. (This is your own script, so it is safe.)
+9. Copy the "Web app URL" it shows (it starts with https://script.google.com/macros/s/ ).
+10. Open js/config.js and paste that URL between the quote marks of formUrl, then upload the site again.
+
+Test: open the site, click Download, fill the form. A new row should appear in your sheet within seconds.
+If you change the script later, use Deploy > Manage deployments > pencil icon > Version: New version > Deploy.

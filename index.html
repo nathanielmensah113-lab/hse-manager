@@ -54,7 +54,7 @@
     <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>HSE Manager<small>by Apex Studios</small></span></a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#features">Features</a><a href="#pro">Pro</a><a href="#compare">Free vs Pro</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#features">Features</a><a href="#pro">Pro</a><a href="#compare">Free vs Pro</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#donate" id="nav-donate" hidden>Donate</a>
       <a class="btn primary" href="#download">Download</a>
     </nav>
   </div>
@@ -236,6 +236,14 @@
   </div>
 </section>
 
+<section id="donate" style="padding-top:0" hidden>
+  <div class="wrap">
+    <div class="donate">
+      <div><h2>Support HSE Manager</h2><p>The free version stays free. If it helps keep your site safer, a donation pays for updates, new features and support.</p></div>
+      <a class="btn primary" id="donate-btn" href="#" target="_blank" rel="noopener">Donate</a>
+    </div>
+  </div>
+</section>
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact">
@@ -249,9 +257,40 @@
 <footer>
   <div class="wrap">
     <div><strong style="color:#fff">HSE Manager</strong> by Apex Studios<br>&copy; 2026 Apex Studios. All rights reserved.</div>
-    <div><a href="privacy.html">Privacy policy</a><a href="terms.html">Licence terms</a></div>
+    <div><a href="privacy.html">Privacy policy</a><a href="#donate" id="foot-donate" hidden>Donate</a><a href="terms.html">Licence terms</a></div>
   </div>
 </footer>
+
+<dialog class="reg" id="reg" aria-labelledby="reg-t">
+  <div class="reg-in">
+    <form id="reg-form" method="dialog" novalidate>
+      <h2 id="reg-t">Download HSE Manager</h2>
+      <p class="sub">Tell us who you are and the download starts straight away. We use this only to support you and tell you about updates.</p>
+      <div class="row">
+        <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>Organisation<input type="text" name="org" autocomplete="organization" required></label>
+        <label>Country<input type="text" name="country" autocomplete="country-name" required></label>
+      </div>
+      <label>Your role
+        <select name="role"><option value="">Choose one</option><option>HSE officer or manager</option><option>Safety inspector</option><option>Site or project manager</option><option>Consultant</option><option>Student</option><option>Other</option></select>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Apex Studios may store these details and contact me about HSE Manager, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+      <p class="err" id="reg-err" role="alert"></p>
+      <div class="actions"><button class="btn primary" type="submit" id="reg-go">Start download</button><button class="btn line" type="button" id="reg-x">Cancel</button></div>
+    </form>
+    <div class="done" id="reg-done" hidden>
+      <div class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h2>Thank you</h2>
+      <p class="sub">Your download should start in a moment. If it does not, <a id="reg-retry" href="#">click here</a>.</p>
+      <p class="sub" id="reg-unzip">Unzip the folder and open HSE Manager.exe. If Windows warns you, right-click the zip, choose Properties, tick Unblock, then OK.</p>
+      <div class="actions" style="justify-content:center"><a class="btn blue" id="reg-donate" href="#" target="_blank" rel="noopener" hidden>Support the project</a><button class="btn line" type="button" id="reg-close">Close</button></div>
+    </div>
+  </div>
+</dialog>
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
 </body>

@@ -10,6 +10,7 @@
   $('f-hash').textContent = S.sha256 || '';
   var dl = S.downloadUrl;
   document.querySelectorAll('[data-dl]').forEach(function (a) { if (dl) { a.href = dl; } });
+  if (S.donateUrl) { ['donate', 'nav-donate', 'foot-donate'].forEach(function (id) { $(id).hidden = false; }); $('donate-btn').href = S.donateUrl; $('reg-donate').href = S.donateUrl; $('reg-donate').hidden = false; }
   if (!dl) { $('dl-status').textContent = 'The download link will appear here once the file is uploaded.'; }
   if (S.proPrice) {
     $('pro-price').innerHTML = (S.currency || '') + ' ' + S.proPrice + '<small>' + (S.proPriceNote || '') + '</small>';
@@ -21,6 +22,35 @@
   if (!S.proPrice || !S.payUrl) { $('buy').href = mail; if (!S.proPrice) { $('buy').textContent = 'Request a Pro key'; } }
   $('mail').href = 'mailto:' + (S.supportEmail || ''); $('mail').textContent = 'Email ' + (S.supportEmail || 'us');
   if (S.whatsapp) { $('wa').hidden = false; $('wa').href = S.whatsapp; }
+
+  /* download form: saves details to your Google Sheet, then starts the download */
+  var dlg = $('reg'), form = $('reg-form'), err = $('reg-err');
+  function startDownload() { var a = document.createElement('a'); a.href = dl; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }
+  if (dl && S.formUrl && dlg && dlg.showModal) {
+    document.querySelectorAll('[data-dl]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); form.hidden = false; $('reg-done').hidden = true; err.textContent = ''; dlg.showModal(); });
+    });
+    $('reg-x').addEventListener('click', function () { dlg.close(); });
+    $('reg-close').addEventListener('click', function () { dlg.close(); });
+    $('reg-retry').addEventListener('click', function (e) { e.preventDefault(); startDownload(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      if (f.website.value) { return; }
+      if (!f.name.value.trim() || !f.org.value.trim() || !f.country.value.trim()) { err.textContent = 'Please fill in your name, organisation and country.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { err.textContent = 'Please enter a valid email address.'; return; }
+      if (!f.consent.checked) { err.textContent = 'Please tick the box to agree.'; return; }
+      err.textContent = ''; $('reg-go').disabled = true; $('reg-go').textContent = 'Sending...';
+      var body = new URLSearchParams({ name: f.name.value.trim(), email: f.email.value.trim(), org: f.org.value.trim(), country: f.country.value.trim(), role: f.role.value, version: S.version || '', consent: 'yes' });
+      fetch(S.formUrl, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+        form.hidden = true; $('reg-done').hidden = false; $('reg-go').disabled = false; $('reg-go').textContent = 'Start download';
+        startDownload();
+      }).catch(function () {
+        err.textContent = 'Could not send your details. Check your internet connection and try again.';
+        $('reg-go').disabled = false; $('reg-go').textContent = 'Start download';
+      });
+    });
+  }
 
   /* menu */
   var menu = $('menu'), nav = $('nav');

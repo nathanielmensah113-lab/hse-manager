@@ -214,3 +214,25 @@ footer a { color: #cdd7e3; margin-right: 1.2rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 [hidden]{display:none!important}
 .frame img{display:block;width:100%;height:auto}
+
+/* download form + donate */
+dialog.reg { border: 0; border-radius: 14px; padding: 0; width: min(520px, calc(100vw - 2rem)); background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+dialog.reg::backdrop { background: rgba(8,14,22,.65); }
+.reg-in { padding: 1.8rem; }
+.reg h2 { font-size: 1.7rem; margin: 0 0 .3rem; }
+.reg p.sub { color: var(--muted); margin: 0 0 1.2rem; font-size: .98rem; }
+.reg .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.reg label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .9rem; }
+.reg input[type=text], .reg input[type=email], .reg select { display: block; width: 100%; margin-top: .3rem; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 400 1rem var(--font-body); }
+.reg input:focus-visible, .reg select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.reg .consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; color: var(--muted); font-size: .88rem; }
+.reg .consent input { margin-top: .25rem; width: 18px; height: 18px; flex: none; }
+.reg .actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .4rem; }
+.reg .err { color: var(--bad); font-size: .92rem; min-height: 1.3em; margin: .2rem 0 .6rem; }
+.reg .hp { position: absolute; left: -9999px; }
+.reg .done { text-align: center; padding: .5rem 0; }
+.reg .done .ok { width: 54px; height: 54px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; margin: 0 auto 1rem; }
+.donate { background: var(--navy); color: #fff; border-radius: 14px; padding: 2.2rem; display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between; }
+.donate h2 { font-size: 1.8rem; color: #fff; }
+.donate p { color: #b3c1d2; margin-top: .3rem; max-width: 52ch; }
+@media (max-width: 620px) { .reg .row { grid-template-columns: 1fr; } }
