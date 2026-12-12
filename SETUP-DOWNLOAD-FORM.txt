@@ -14,3 +14,10 @@ SETTING UP THE DOWNLOAD FORM (saves each downloader's details to a Google Sheet)
 
 Test: open the site, click Download, fill the form. A new row should appear in your sheet within seconds.
 If you change the script later, use Deploy > Manage deployments > pencil icon > Version: New version > Deploy.
+
+UPDATING THE SCRIPT FOR "REQUEST A PRO KEY" (optional, recommended)
+The Pro key request form works with your existing script: requests land in your Downloads tab with the
+role column starting "Pro key request". To get them in their own tab with proper columns:
+1. Open the spreadsheet, Extensions, Apps Script. Replace the code with the new google-apps-script.js. Save.
+2. Deploy, Manage deployments, click the pencil icon, Version: New version, Deploy.
+   (The link stays the same.)

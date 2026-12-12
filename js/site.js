@@ -52,6 +52,41 @@
     });
   }
 
+  /* Pro key request: a form that saves to the same Google Sheet (a mail link does nothing on a PC with no mail app) */
+  var qd = $('quote'), qf = $('q-form'), qerr = $('q-err');
+  function openQuote(e) {
+    if (e) { e.preventDefault(); }
+    if (!qd || !qd.showModal) { window.location.href = mail; return; }
+    qf.hidden = !S.formUrl; $('q-done').hidden = true; $('q-direct').hidden = !!S.formUrl; qerr.textContent = '';
+    if (!S.formUrl) {
+      $('q-mail').textContent = S.supportEmail || '';
+      if (S.whatsapp) { $('q-wa').hidden = false; $('q-wa').href = S.whatsapp; }
+    }
+    qd.showModal();
+  }
+  var payDirect = S.proPrice && S.payUrl;
+  if (!payDirect) { $('buy').addEventListener('click', openQuote); }
+  if (qd) {
+    [$('q-x'), $('q-close'), $('q-close2')].forEach(function (b) { if (b) { b.addEventListener('click', function () { qd.close(); }); } });
+    qf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = qf.elements;
+      if (f.website.value) { return; }
+      if (!f.name.value.trim() || !f.org.value.trim() || !f.country.value.trim()) { qerr.textContent = 'Please fill in your name, organisation and country.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { qerr.textContent = 'Please enter a valid email address.'; return; }
+      if (!f.consent.checked) { qerr.textContent = 'Please tick the box to agree.'; return; }
+      qerr.textContent = ''; $('q-go').disabled = true; $('q-go').textContent = 'Sending...';
+      var note = 'Pro key request. Users: ' + (f.users.value || 'not said') + (f.msg.value.trim() ? '. Note: ' + f.msg.value.trim() : '');
+      var body = new URLSearchParams({ type: 'quote', name: f.name.value.trim(), email: f.email.value.trim(), org: f.org.value.trim(), country: f.country.value.trim(), role: note, users: f.users.value, message: f.msg.value.trim(), version: S.version || '', consent: 'yes' });
+      fetch(S.formUrl, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+        qf.hidden = true; $('q-done').hidden = false; $('q-go').disabled = false; $('q-go').textContent = 'Send request';
+      }).catch(function () {
+        qerr.textContent = 'Could not send your request. Check your internet connection, or email ' + (S.supportEmail || 'us') + '.';
+        $('q-go').disabled = false; $('q-go').textContent = 'Send request';
+      });
+    });
+  }
+
   /* menu */
   var menu = $('menu'), nav = $('nav');
   menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
@@ -115,7 +150,8 @@
   var rows = [
     ['g', 'Inspections and follow-up'],
     ['Inspections: ladders, harnesses, extinguishers, hydrants', 1, 1],
-    ['Your own custom inspection activities', 1, 1],
+    ['Build your own inspections from blank or a template', 1, 1],
+    ['Record inspections with no signal and upload later', 1, 1],
     ['Action Tracker with owners and due dates', 1, 1],
     ['Drills, inductions and training records', 1, 1],
     ['PDF and Word reports', 1, 1],
@@ -124,7 +160,7 @@
     ['HIRA with heat map and custom risk matrix', 0, 1],
     ['Job Safety Analysis (JSA)', 0, 1],
     ['Permit to Work with seven-step checks, linked to JSA', 0, 1],
-    ['Incident and near-miss register', 0, 1],
+    ['Incident and near-miss register, also offline', 0, 1],
     ['KPI dashboard: LTIFR and TRIR', 0, 1],
     ['g', 'Compliance registers'],
     ['Environmental aspects', 0, 1],

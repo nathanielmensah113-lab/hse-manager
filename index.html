@@ -98,7 +98,7 @@
       <article class="card"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-drill"/></svg></div><h3>Drills</h3><p>Plan and log fire and emergency drills, and get reminders when the next one is due.</p></article>
       <article class="card"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div><h3>Inductions</h3><p>Record who was inducted and when. People can sign in themselves from a phone using an attendance link.</p></article>
       <article class="card"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div><h3>Training records</h3><p>Log training sessions, attendees and man-hours, ready for management reports.</p></article>
-      <article class="card"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></div><h3>Your own activities</h3><p>Add inspections that are specific to your site, with your own checklist items and equipment lists.</p></article>
+      <article class="card"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></div><h3>Your own inspections</h3><p>Build a new inspection from a blank checklist, or copy a template and change it. Set your own questions, label and how often it is due.</p></article>
     </div>
   </div>
 </section>
@@ -226,7 +226,8 @@
     <div class="sec-head"><h2>Questions people ask</h2></div>
     <div class="faq">
       <details><summary>Where are my records stored?</summary><p>On your own computer, in your Windows user folder. Apex Studios does not receive or store them. Back them up from Settings, Backup and data, or to your own Google Drive with Pro.</p></details>
-      <details><summary>Do I need an internet connection?</summary><p>No. Inspections, permits and reports all work offline. You only need the internet for Google Drive backup, the permanent remote link and sending email.</p></details>
+      <details><summary>Do I need an internet connection?</summary><p>HSE Manager runs on your own computer, so it works without internet. If you use it from a phone or laptop and the signal drops, inspections you record are saved on that device and upload automatically when it reaches your computer again. Internet is only needed for Google Drive backup, the permanent remote link and sending email.</p></details>
+      <details><summary>Can a team use it?</summary><p>Yes. One computer runs HSE Manager and holds the records. Colleagues open it in a browser on their own phone or laptop and sign in with their own role. Pro adds the permanent remote link so they can reach it away from the office, while your computer is switched on.</p></details>
       <details><summary>Can I use it on my phone?</summary><p>You can open HSE Manager from a phone browser on the same Wi-Fi as the PC. With Pro, the permanent remote link lets you open it from anywhere while the app is running on your PC.</p></details>
       <details><summary>How does a Pro key work?</summary><p>After payment you receive a key by email. Paste it in Settings, Account and license. It is checked on your computer, so it works offline. One key covers one organisation.</p></details>
       <details><summary>What happens if I forget my password?</summary><p>Use the recovery code shown when you created your login. Save it somewhere safe, because it is the only way back in.</p></details>
@@ -288,6 +289,43 @@
       <p class="sub">Your download should start in a moment. If it does not, <a id="reg-retry" href="#">click here</a>.</p>
       <p class="sub" id="reg-unzip">Unzip the folder and open HSE Manager.exe. If Windows warns you, right-click the zip, choose Properties, tick Unblock, then OK.</p>
       <div class="actions" style="justify-content:center"><a class="btn blue" id="reg-donate" href="#" target="_blank" rel="noopener" hidden>Support the project</a><button class="btn line" type="button" id="reg-close">Close</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="reg" id="quote" aria-labelledby="q-t">
+  <div class="reg-in">
+    <form id="q-form" method="dialog" novalidate>
+      <h2 id="q-t">Request a Pro key</h2>
+      <p class="sub">Tell us about your organisation and we will reply by email with the price and how to pay. One Pro key covers one organisation.</p>
+      <div class="row">
+        <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>Organisation<input type="text" name="org" autocomplete="organization" required></label>
+        <label>Country<input type="text" name="country" autocomplete="country-name" required></label>
+      </div>
+      <label>How many people will use it?
+        <select name="users"><option value="">Choose one</option><option>Just me</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select>
+      </label>
+      <label>Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span><input type="text" name="msg" maxlength="300"></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Apex Studios may store these details and contact me about HSE Manager, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+      <p class="err" id="q-err" role="alert"></p>
+      <div class="actions"><button class="btn primary" type="submit" id="q-go">Send request</button><button class="btn line" type="button" id="q-x">Cancel</button></div>
+    </form>
+    <div class="done" id="q-done" hidden>
+      <div class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h2>Request sent</h2>
+      <p class="sub">Thank you. We will reply to the email address you gave us.</p>
+      <div class="actions" style="justify-content:center"><button class="btn line" type="button" id="q-close">Close</button></div>
+    </div>
+    <div class="done" id="q-direct" hidden>
+      <h2>Contact us</h2>
+      <p class="sub">Send us your organisation name and country and we will reply with the price and how to pay.</p>
+      <p><strong id="q-mail"></strong></p>
+      <div class="actions" style="justify-content:center"><a class="btn blue" id="q-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="btn line" type="button" id="q-close2">Close</button></div>
     </div>
   </div>
 </dialog>
